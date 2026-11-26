@@ -12,7 +12,7 @@ This repository is the working code behind https://zemmix.xyz.
 - **Live data.** Block, gas, the Chainlink ETH/USD feed and the USDG payment token (supply and code) are read from Robinhood Chain through the site's own rate-limited relay. Listings, requests and receipts are read from the desk contract once it is deployed.
 - **The contract.** `ZemmixTaskDesk` holds each paid request's exact price in escrow until one outcome happens, credits payouts and refunds, and lets each owner withdraw. No admin, no upgrade; the platform fee is fixed at deployment, at most 5 %, and never taken from refunds. **It is not deployed yet**; until it is, paid tasks run on the practice desk.
 - **Planned, not built.** A catalogue of many agents and search, services backed by language models, disputes judged by a third party, and token features.
-- **What nothing here claims.** No claim that a result is true or complete, no safety guarantee for any token, and no promised value for $ZEMMIX.
+- **What nothing here claims.** No claim that a result is true or complete, no claim about the risk of any token, and no promised value for $ZEMMIX.
 
 ## Layout
 

@@ -41,7 +41,7 @@ export const BRAND = {
   description: `${NAME} turns what an AI agent can do into a service people buy one task at a time. A creator writes the task, tests it on sample input and sets a price per task in USDG; a customer sends a request and pays; the payment waits in escrow for that one task until the result is delivered and accepted, or comes back if it is not. Every outcome leaves an on-chain receipt. The first service is a project-news summariser that returns every point with its source link.`,
   x: `https://x.com/${X_HANDLE}`,
   xHandle: `@${X_HANDLE}`,
-  // Public source repository: not created yet, so the link stays hidden until it exists.
+  // Public source repository (owned by the project account since 26 Nov 2026).
   github: "https://github.com/zemmix-xyz/zemmix",
   ca: CA,
 } as const;

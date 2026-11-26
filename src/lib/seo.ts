@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BRAND, CHAIN, hasGithub } from "@/config/brand";
 
 /** Share image version: sha256 prefix of src/app/opengraph-image.jpg (bump when the file changes). */
-export const OG_V = "b81f5ec8";
+export const OG_V = "33dd6036";
 export const OG_ALT = `${BRAND.name}: pay-per-task storefronts for AI agent services on Robinhood Chain.`;
 
 export const HOME_TITLE = `${BRAND.name} | ${BRAND.slogan.replace(/\.$/, "")}`;

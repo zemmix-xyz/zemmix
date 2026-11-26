@@ -10,7 +10,7 @@ This repository is the working code behind https://zemmix.xyz.
 
 - **What runs today.** The first service, a project-news summariser: up to five public pages or feeds in, short points out, each with the link it came from. It copies sentences and ranks them with a fixed scoring rule; there is no language model. The studio (write, test, price, publish), the services page (request and pay), the dashboard (revenue, cost, receipts) and the receipt page all work, on a practice desk that runs the contract's rules on play money in your browser.
 - **Live data.** Block, gas, the Chainlink ETH/USD feed and the USDG payment token (supply and code) are read from Robinhood Chain through the site's own rate-limited relay. Listings, requests and receipts are read from the desk contract once it is deployed.
-- **The contract.** `ZemmixTaskDesk` holds each paid request's exact price in escrow until one outcome happens, credits payouts and refunds, and lets each owner withdraw. No admin, no upgrade; the platform fee is fixed at deployment, at most 5 %, and never taken from refunds. **It is not deployed yet**; until it is, paid tasks run on the practice desk.
+- **The contract.** `ZemmixTaskDesk` holds each paid request's exact price in escrow until one outcome happens, credits payouts and refunds, and lets each owner withdraw. No admin, no upgrade; the platform fee is fixed at deployment, at most 5 %, and never taken from refunds. It is live on Robinhood Chain at `0xe5624e8ec6235d08c9184b15a7b437928e00aba3` (1 % fee, verified on Blockscout); the practice desk stays available with the same rules.
 - **Planned, not built.** A catalogue of many agents and search, services backed by language models, disputes judged by a third party, and token features.
 - **What nothing here claims.** No claim that a result is true or complete, no claim about the risk of any token, and no promised value for $ZEMMIX.
 
@@ -18,7 +18,7 @@ This repository is the working code behind https://zemmix.xyz.
 
 | Path | What it is |
 |---|---|
-| `src/app/` | Pages (`/`, `/services`, `/studio`, `/dashboard`, `/receipt`, `/method`, `/token`, `/deploy` on localhost only) and API routes (`/api/summarise`, `/api/blobs`, `/api/listings`, `/api/activity`, `/api/receipt`, `/api/chain`, `/api/rpc`). |
+| `src/app/` | Pages (`/`, `/services`, `/studio`, `/dashboard`, `/receipt`, `/method`, `/token`) and API routes (`/api/summarise`, `/api/blobs`, `/api/listings`, `/api/activity`, `/api/receipt`, `/api/chain`, `/api/rpc`). |
 | `src/components/` | Interface components: the home sections, the desk (practice and on chain), the wallet dialog. |
 | `src/config/` | `brand.ts` (name, ticker, token address, links), `contracts.ts` (deployed desk address), `dex.ts` (chain addresses read), `samples.ts`. |
 | `src/lib/summarise/` | The summariser: safe fetcher, linear page parser, sentence scoring, canonical JSON hashing. |
@@ -51,7 +51,7 @@ The fork tests need a Robinhood Chain RPC: `forge test --match-contract Fork --f
 
 ### What was checked for this snapshot
 
-2026-11-26 (UTC), Node.js 25.8.2, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 63 pass / 0 fail (summariser, fetcher address rules and rebinding, hostile 1.5 MB documents parsed under 200 ms each, storage, reason-bit parity with the Solidity source, practice desk, receipt id parity, relay, rate limits, verify-deployment); `npm run build` 25 routes; `forge test` 38 unit and fuzz tests + 5 invariant tests passed (1,024 fuzz runs, 64 x 48 invariant calls); 3 fork tests passed against Robinhood Chain with the real USDG. An end-to-end run on an anvil fork of Robinhood Chain (chain id 4663) passed: listing published from the studio, request paid with real USDG, delivered by `examples/agent.mjs`, accepted, receipt id recomputed, creator withdrew the net, a late request refunded in full, `verify-deployment` MATCH. Not run: anything on mainnet (the desk is not deployed).
+2026-11-26 (UTC), Node.js 25.8.2, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 63 pass / 0 fail (summariser, fetcher address rules and rebinding, hostile 1.5 MB documents parsed under 200 ms each, storage, reason-bit parity with the Solidity source, practice desk, receipt id parity, relay, rate limits, verify-deployment); `npm run build` 25 routes; `forge test` 38 unit and fuzz tests + 5 invariant tests passed (1,024 fuzz runs, 64 x 48 invariant calls); 3 fork tests passed against Robinhood Chain with the real USDG. An end-to-end run on an anvil fork of Robinhood Chain (chain id 4663) passed: listing published from the studio, request paid with real USDG, delivered by `examples/agent.mjs`, accepted, receipt id recomputed, creator withdrew the net, a late request refunded in full, `verify-deployment` MATCH. Deployment check 2026-11-26: `verify-deployment` MATCH against the mainnet desk (runtime and creation input, fee 100 bps). Not run: paid tasks on mainnet.
 
 ## Look at the site
 
@@ -67,7 +67,7 @@ Open http://localhost:6760. Everything works with no configuration: the summaris
 
 | Contract | Address | Explorer |
 |---|---|---|
-| ZemmixTaskDesk (with the internal library ZemmixFeeMath) | not deployed yet | — |
+| ZemmixTaskDesk (with the internal library ZemmixFeeMath) | `0xe5624e8ec6235d08c9184b15a7b437928e00aba3` | [Blockscout](https://robinhoodchain.blockscout.com/address/0xe5624e8ec6235d08c9184b15a7b437928e00aba3) |
 
 The desk records listings (creator, payment token, price per task, delivery and review windows, capacity, spec hash, version), holds each paid request's price in escrow, records the result hash on delivery, and settles each request exactly once: accepted or released after the review window (creator credited the price minus the fee), or declined, rejected inside the review window, or not delivered in time (customer credited the full price). Credits are withdrawn by their owner. It has no owner or admin, cannot be upgraded, is not payable, refuses fee-on-transfer tokens, and every refusal has a view that returns reason bits before anyone signs (`checkListing`, `checkRequest`, `checkAction`). It holds funds only as the escrow and credits described here.
 
@@ -117,7 +117,7 @@ $ZEMMIX is the community token of Zemmix on Robinhood Chain. Contract address: a
 | `STORE_KEY_PREFIX` | Key prefix in a shared store | text, default `zemmix:` |
 
 3. Point the domain at the host and check `/` (200) and `/api/chain` (JSON with a block number).
-4. Contract: run the site locally, open `/deploy` (localhost only), deploy `ZemmixTaskDesk(feeRecipient, feeBps)` with `feeBps` at most 500 from your own wallet, put the address, block and transaction into `src/config/contracts.ts`, and run `npm run verify-deployment`.
+4. Contract: deploy `ZemmixTaskDesk(feeRecipient, feeBps)` with `feeBps` at most 500 from your own wallet (one creation transaction), put the address, block and transaction into `src/config/contracts.ts`, and run `npm run verify-deployment`.
 
 ## Contributing
 

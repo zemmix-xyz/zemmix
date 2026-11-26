@@ -22,7 +22,7 @@ const SLUG = "zemmix";
 const TICKER = "ZEMMIX";
 const DOMAIN = "zemmix.xyz";
 /** X account of the project (the owner's handle, exactly as written in the order). */
-const X_HANDLE = "zemmix";
+const X_HANDLE = "zemmix_xyz";
 
 export const BRAND = {
   name: NAME,
@@ -42,7 +42,7 @@ export const BRAND = {
   x: `https://x.com/${X_HANDLE}`,
   xHandle: `@${X_HANDLE}`,
   // Public source repository: not created yet, so the link stays hidden until it exists.
-  github: "https://github.com/",
+  github: "https://github.com/zemmix-xyz/zemmix",
   ca: CA,
 } as const;
 
